@@ -71,8 +71,8 @@ An artist's services come from Square's Catalog API when `serviceType` is `squar
 
 Artists are on one of two kinds of Square setup, and each kind is wired to a different webhook route:
 
-- **Shared salon account** — most artists. They all read from the same Square catalog (one `squareAccessToken`), and `squareTeamMemberId` filters it down to that artist's own services. One shared webhook (`/api/revalidate-square`) covers all of them.
-- **Independent account** — an artist with their own terminal running their own separate Square business, with their own `squareAccessToken` from their own Square Developer Console. They need their own dedicated webhook (`/api/revalidate-square/<their-slug>`), because a Square webhook subscription's signing key belongs to whichever Square account created it and can't be shared across accounts.
+- **Shared salon account:** the token is read from the server-only `SQUARE_ACCESS_TOKEN_ARTISTS` environment variable in Vercel. `squareTeamMemberId` filters the shared catalog to that artist's services. One shared webhook (`/api/revalidate-square`) covers all of them.
+- **Independent account:** not currently supported for fetching services. It needs secure per-artist token storage first. Never store access tokens in Sanity. The per-artist webhook route (`/api/revalidate-square/<slug>`) still exists, with its own signing key per account.
 
 Whichever kind an artist is, Square fires a `catalog.version.updated` webhook whenever their catalog data changes (new service, price change, team member assignment, etc.).
 

@@ -68,15 +68,9 @@ export type Artist = {
 	serviceType?: 'local' | 'external' | 'square';
 	externalServicesLink?: string;
 	services?: ServiceGroup[];
-	// squareAccessToken intentionally omitted — never exposed to frontend
 	squareTeamMemberId?: string;
 	isJuniorStylist?: boolean;
 };
-
-// Result shape of ARTIST_SQUARE_TOKEN_QUERY — server-only, never sent to the client
-export type ArtistSquareToken = {
-	squareAccessToken?: string;
-} | null;
 
 // Lightweight shape for the home page's promo teaser — matches
 // ARTISTS_WITH_PROMO_QUERY's smaller field set, not the full Artist type.
