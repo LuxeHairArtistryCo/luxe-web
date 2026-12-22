@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [2.2.1](https://github.com/LuxeHairArtistryCo/luxe-web/compare/v2.2.0...v2.2.1) (2026-12-22)
+
+
+### Fixes
+
+* **square:** stop reading access token from Sanity ([de9f93e](https://github.com/LuxeHairArtistryCo/luxe-web/commit/de9f93e48d08d3fb1a6bd4e85ae56a08eb1f8980))
+
+## 2.1.0 (2026-07-13)
+
 ## 2.2.0 (2026-07-13)
 ## 2.1.0 (2026-07-13)
 
