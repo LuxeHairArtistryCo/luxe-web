@@ -3,8 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FaInstagram, FaFacebook } from "react-icons/fa";
 import { sanityClient } from "@/lib/sanity";
-import { Artist, ArtistSquareToken, ServiceGroup } from "@/lib/types";
-import { ARTIST_BY_SLUG_QUERY, ARTIST_SQUARE_TOKEN_QUERY } from "@/lib/queries";
+import { Artist, ServiceGroup } from "@/lib/types";
+import { ARTIST_BY_SLUG_QUERY } from "@/lib/queries";
 import { urlFor } from "@/lib/image";
 import { SquareCatalogListResponse, SquareCatalogObject } from "@/lib/square";
 import { formatPhoneNumber } from "@/lib/format";
@@ -27,11 +27,12 @@ async function getArtist(slug: string): Promise<Artist | null> {
 }
 
 async function getSquareServices(slug: string, teamMemberId?: string, isJuniorStylist?: boolean): Promise<ServiceGroup[]> {
-	const result = await sanityClient.fetch<ArtistSquareToken>(ARTIST_SQUARE_TOKEN_QUERY, { slug }, { next: { tags: ['sanity'] } });
-	if (!result?.squareAccessToken) return [];
+	// Shared salon account only; independent accounts aren't supported yet
+	const token = process.env.SQUARE_ACCESS_TOKEN_ARTISTS;
+	if (!token || !teamMemberId) return [];
 
 	const headers = {
-		'Authorization': `Bearer ${result.squareAccessToken}`,
+		'Authorization': `Bearer ${token}`,
 		'Square-Version': '2024-01-17',
 		'Content-Type': 'application/json',
 	};
